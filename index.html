@@ -1,0 +1,630 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Initiation Verification Form</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+      --bg-canvas: #f6f2ea;
+      --bg-card: #fffdf9;
+      --ink-primary: #1f2421;
+      --ink-muted: #5c635e;
+      --accent: #9a5b13;
+      --accent-soft: #fdf6ec;
+      --border-warm: #e5dccb;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(180, 118, 38, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(31, 68, 52, 0.06) 0%, transparent 45%);
+      color: var(--ink-primary);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .field-input {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #9a5b13;
+      box-shadow: 0 0 0 3px rgba(154, 91, 19, 0.14);
+      background-color: #ffffff;
+    }
+
+    .field-input.invalid {
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased py-6 px-4 sm:py-10 sm:px-6">
+  <div class="max-w-2xl mx-auto">
+    <!-- Main Card -->
+    <div class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl shadow-lg shadow-[#1f2421]/5 overflow-hidden">
+      <!-- Top Decorative Accent Bar -->
+      <div class="h-1.5 bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#38bdf8]"></div>
+
+      <!-- Header -->
+      <header class="px-6 pt-7 pb-5 sm:px-9 sm:pt-9 border-b border-[#efe8da]">
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <img
+                src="https://i0.wp.com/orishalegacy.com/wp-content/uploads/2026/03/Orisha-Legacy-1-scaled.png?resize=1536%2C522&ssl=1"
+                alt="Orisha Legacy"
+                class="max-w-full h-auto max-h-14 w-auto object-contain"
+                onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+              />
+              <span id="logoFallback" class="hidden font-display text-xl font-bold text-[#1f2421]">Orisha Legacy</span>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9a5b13]">Lineage &amp; Record</p>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#1f2421] leading-tight">Initiation Verification</h1>
+            </div>
+          </div>
+          <span id="draftBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#5c635e] bg-[#f6f2ea] border border-[#e5dccb] px-2.5 py-1 rounded-full shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#274c3b]"></span>
+            <span id="draftBadgeText">Ready</span>
+          </span>
+        </div>
+
+        <p class="mt-3 text-sm text-[#5c635e] leading-relaxed">
+          Please type your responses to all seven verification questions below. Every field is required before submitting.
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+            <span class="text-[#5c635e]">Completion</span>
+            <span id="progressLabel" class="text-[#9a5b13] font-semibold">0 of 7 answered</span>
+          </div>
+          <div class="w-full h-2 bg-[#efe8da] rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#38bdf8] rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Form View -->
+      <form id="verificationForm" class="px-6 py-6 sm:px-9 sm:py-8 space-y-6" novalidate>
+        <!-- Question 1 -->
+        <div class="question-block" data-field="initiatedDate">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="initiatedDate" class="block text-sm font-semibold text-[#1f2421]">
+              1. When were you initiated? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <input
+            type="text"
+            id="initiatedDate"
+            name="initiatedDate"
+            required
+            autocomplete="off"
+            placeholder="Type the date, month/year, or season of your initiation..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890]"
+          />
+          <p class="error-msg hidden mt-1.5 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please enter when you were initiated.
+          </p>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-block" data-field="initiatedLocation">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="initiatedLocation" class="block text-sm font-semibold text-[#1f2421]">
+              2. Where were you initiated? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <input
+            type="text"
+            id="initiatedLocation"
+            name="initiatedLocation"
+            required
+            autocomplete="off"
+            placeholder="Type the city, house/ile, or location of your initiation..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890]"
+          />
+          <p class="error-msg hidden mt-1.5 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please enter where you were initiated.
+          </p>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-block" data-field="godParents">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="godParents" class="block text-sm font-semibold text-[#1f2421]">
+              3. Who are your God Parents? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <input
+            type="text"
+            id="godParents"
+            name="godParents"
+            required
+            autocomplete="off"
+            placeholder="Type the names of your Madrina / Padrino / Oyugbona..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890]"
+          />
+          <p class="error-msg hidden mt-1.5 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please enter your God Parents' names.
+          </p>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-block" data-field="ochaName">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="ochaName" class="block text-sm font-semibold text-[#1f2421]">
+              4. What is your Ocha name? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <input
+            type="text"
+            id="ochaName"
+            name="ochaName"
+            required
+            autocomplete="off"
+            placeholder="Type your Ocha name..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890]"
+          />
+          <p class="error-msg hidden mt-1.5 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please enter your Ocha name.
+          </p>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-block" data-field="godParentsOcha">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="godParentsOcha" class="block text-sm font-semibold text-[#1f2421]">
+              5. What are your God Parents Ocha names? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <input
+            type="text"
+            id="godParentsOcha"
+            name="godParentsOcha"
+            required
+            autocomplete="off"
+            placeholder="Type your God Parents' Ocha names..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890]"
+          />
+          <p class="error-msg hidden mt-1.5 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please enter your God Parents' Ocha names.
+          </p>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-block" data-field="orisahaRef">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="orisahaRef" class="block text-sm font-semibold text-[#1f2421]">
+              6. Who is your Orisaha reference? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <input
+            type="text"
+            id="orisahaRef"
+            name="orisahaRef"
+            required
+            autocomplete="off"
+            placeholder="Type your Orisaha reference and phone number or email address..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890]"
+          />
+          <p class="mt-1.5 text-xs text-[#9a5b13] font-medium">
+            * Please provide contact information (either a phone number or email address).
+          </p>
+          <p class="error-msg hidden mt-1 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please enter your Orisaha reference and contact information.
+          </p>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-block" data-field="witnesses">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="witnesses" class="block text-sm font-semibold text-[#1f2421]">
+              7. Who was at your Initiation? <span class="text-[#b91c1c]" aria-hidden="true">*</span>
+            </label>
+            <span class="status-pill hidden text-[11px] font-medium text-[#274c3b] bg-[#edf5f0] px-2 py-0.5 rounded-full">Entered</span>
+          </div>
+          <textarea
+            id="witnesses"
+            name="witnesses"
+            rows="3"
+            required
+            placeholder="Type the names of elders, witnesses, or others present at your initiation..."
+            class="field-input w-full rounded-xl border border-[#dcd2c0] bg-[#fcfaf5] px-4 py-3 text-sm text-[#1f2421] placeholder-[#9b9890] resize-y"
+          ></textarea>
+          <p class="error-msg hidden mt-1.5 text-xs text-[#b91c1c] flex items-center gap-1">
+            Please list who was present at your initiation.
+          </p>
+        </div>
+
+        <!-- Legal & Confidentiality Disclaimer -->
+        <div class="rounded-xl border border-[#e5dccb] bg-[#f8f4ec] p-4 text-xs text-[#5c635e] leading-relaxed">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="lock" class="w-4 h-4 text-[#9a5b13] shrink-0 mt-0.5"></i>
+            <div>
+              <p class="font-semibold text-[#1f2421] uppercase tracking-wider text-[11px] mb-1">Confidentiality &amp; Legal Disclaimer</p>
+              <p>
+                All information provided in this verification form is strictly confidential and is collected solely for lineage and initiation verification purposes. Your responses are not shared with third parties, sold, or used for any unrelated purpose. Drafts are saved locally in your browser until you clear the form, and exported records should be handled with discretion.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-3 border-t border-[#efe8da] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            id="clearBtn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#dcd2c0] text-sm font-medium text-[#5c635e] hover:bg-[#f6f2ea] hover:text-[#1f2421] transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Clear Form
+          </button>
+
+          <button
+            type="submit"
+            id="submitBtn"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#274c3b] hover:bg-[#1e3b2e] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            Submit Verification
+          </button>
+        </div>
+      </form>
+
+      <!-- Submitted Summary View -->
+      <section id="summaryView" class="hidden px-6 py-7 sm:px-9 sm:py-9 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#efe8da]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#edf5f0] text-[#274c3b] flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-[#1f2421]">Verification Recorded</h2>
+              <p id="submittedTimestamp" class="text-xs text-[#5c635e]"></p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-semibold text-[#274c3b] bg-[#edf5f0] border border-[#cde3d5] px-3 py-1 rounded-full">
+            Complete (7/7)
+          </span>
+        </div>
+
+        <dl id="summaryList" class="mt-6 space-y-4"></dl>
+
+        <div class="mt-7 pt-5 border-t border-[#efe8da] flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="editBtn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#dcd2c0] text-sm font-medium text-[#1f2421] hover:bg-[#f6f2ea] transition-colors"
+          >
+            <i data-lucide="pencil" class="w-4 h-4"></i>
+            Edit Responses
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="copyBtn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#9a5b13]/40 bg-[#fdf6ec] text-sm font-medium text-[#9a5b13] hover:bg-[#faecd8] transition-colors"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Copy Summary
+            </button>
+            <button
+              type="button"
+              id="downloadBtn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#274c3b] hover:bg-[#1e3b2e] text-white text-sm font-semibold transition-colors"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download .txt
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clearModal" class="hidden fixed inset-0 z-50 bg-[#1f2421]/40 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
+      <h3 id="clearModalTitle" class="font-display text-xl font-bold text-[#1f2421]">Clear all responses?</h3>
+      <p class="mt-2 text-sm text-[#5c635e]">This will erase everything you have typed into the verification form.</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="cancelClearBtn" class="px-4 py-2 rounded-xl border border-[#dcd2c0] text-sm font-medium text-[#5c635e] hover:bg-[#f6f2ea]">
+          Cancel
+        </button>
+        <button type="button" id="confirmClearBtn" class="px-4 py-2 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-sm font-semibold">
+          Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1f2421] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-[#6ee7b7]"></i>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'initiation_verification_draft_v1';
+      const QUESTIONS = [
+        { id: 'initiatedDate', label: 'When were you initiated?' },
+        { id: 'initiatedLocation', label: 'Where were you initiated?' },
+        { id: 'godParents', label: 'Who are your God Parents?' },
+        { id: 'ochaName', label: 'What is your Ocha name?' },
+        { id: 'godParentsOcha', label: 'What are your God Parents Ocha names?' },
+        { id: 'orisahaRef', label: 'Who is your Orisaha reference?' },
+        { id: 'witnesses', label: 'Who was at your Initiation?' }
+      ];
+
+      const form = document.getElementById('verificationForm');
+      const summaryView = document.getElementById('summaryView');
+      const summaryList = document.getElementById('summaryList');
+      const submittedTimestamp = document.getElementById('submittedTimestamp');
+      const progressBar = document.getElementById('progressBar');
+      const progressLabel = document.getElementById('progressLabel');
+      const draftBadge = document.getElementById('draftBadge');
+      const draftBadgeText = document.getElementById('draftBadgeText');
+      const clearModal = document.getElementById('clearModal');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          QUESTIONS.forEach(q => {
+            const el = document.getElementById(q.id);
+            if (el && typeof data[q.id] === 'string') {
+              el.value = data[q.id];
+            }
+          });
+        } catch (e) {
+          // Ignore storage errors in restricted contexts
+        }
+      }
+
+      function saveDraft() {
+        const data = {};
+        QUESTIONS.forEach(q => {
+          const el = document.getElementById(q.id);
+          data[q.id] = el ? el.value : '';
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          draftBadgeText.textContent = 'Draft saved';
+          draftBadge.classList.remove('hidden');
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function updateProgress() {
+        let filledCount = 0;
+        QUESTIONS.forEach(q => {
+          const el = document.getElementById(q.id);
+          const block = form.querySelector(`[data-field="${q.id}"]`);
+          const pill = block ? block.querySelector('.status-pill') : null;
+          const err = block ? block.querySelector('.error-msg') : null;
+          const hasValue = el && el.value.trim().length > 0;
+
+          if (hasValue) {
+            filledCount += 1;
+            el.classList.remove('invalid');
+            if (err) err.classList.add('hidden');
+            if (pill) pill.classList.remove('hidden');
+          } else {
+            if (pill) pill.classList.add('hidden');
+          }
+        });
+
+        const pct = Math.round((filledCount / QUESTIONS.length) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressLabel.textContent = `${filledCount} of ${QUESTIONS.length} answered`;
+      }
+
+      function buildPlainSummary() {
+        const lines = [
+          'INITIATION VERIFICATION RECORD',
+          `Recorded: ${new Date().toLocaleString()}`,
+          '----------------------------------------'
+        ];
+        QUESTIONS.forEach((q, idx) => {
+          const val = document.getElementById(q.id).value.trim();
+          lines.push(`${idx + 1}. ${q.label}`);
+          lines.push(`   ${val}`);
+          lines.push('');
+        });
+        return lines.join('\n');
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderSummary() {
+        summaryList.innerHTML = QUESTIONS.map((q, idx) => {
+          const val = escapeHtml(document.getElementById(q.id).value.trim()).replace(/\n/g, '<br>');
+          return `
+            <div class="rounded-xl border border-[#ebe3d3] bg-[#fcfaf5] p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-[#9a5b13]">${idx + 1}. ${escapeHtml(q.label)}</dt>
+              <dd class="mt-1.5 text-sm text-[#1f2421] leading-relaxed break-words">${val}</dd>
+            </div>
+          `;
+        }).join('');
+        submittedTimestamp.textContent = `Submitted on ${new Date().toLocaleString()}`;
+      }
+
+      QUESTIONS.forEach(q => {
+        const el = document.getElementById(q.id);
+        if (el) {
+          el.addEventListener('input', () => {
+            updateProgress();
+            saveDraft();
+          });
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+
+        QUESTIONS.forEach(q => {
+          const el = document.getElementById(q.id);
+          const block = form.querySelector(`[data-field="${q.id}"]`);
+          const err = block.querySelector('.error-msg');
+          if (!el.value.trim()) {
+            el.classList.add('invalid');
+            err.classList.remove('hidden');
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            el.classList.remove('invalid');
+            err.classList.add('hidden');
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          showToast('Please answer all 7 questions');
+          return;
+        }
+
+        renderSummary();
+        form.classList.add('hidden');
+        summaryView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('editBtn').addEventListener('click', () => {
+        summaryView.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        const text = buildPlainSummary();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Verification summary copied');
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Verification summary copied');
+          } catch (e) {
+            showToast('Unable to copy automatically');
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        const text = buildPlainSummary();
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'initiation-verification.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Record downloaded');
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        clearModal.classList.remove('hidden');
+      });
+
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        clearModal.classList.add('hidden');
+      });
+
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        QUESTIONS.forEach(q => {
+          const el = document.getElementById(q.id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('invalid');
+          }
+          const block = form.querySelector(`[data-field="${q.id}"]`);
+          if (block) {
+            block.querySelector('.error-msg').classList.add('hidden');
+          }
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        draftBadgeText.textContent = 'Cleared';
+        updateProgress();
+        clearModal.classList.add('hidden');
+        showToast('Form cleared');
+      });
+
+      clearModal.addEventListener('click', (e) => {
+        if (e.target === clearModal) {
+          clearModal.classList.add('hidden');
+        }
+      });
+
+      loadDraft();
+      updateProgress();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
