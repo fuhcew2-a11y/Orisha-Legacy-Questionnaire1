@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,7 +107,7 @@
       </header>
 
       <!-- Form View -->
-      <form id="verificationForm" class="px-6 py-6 sm:px-9 sm:py-8 space-y-6" novalidate>
+      <form id="verificationForm" action="https://formspree.io/f/mqpblndg" method="POST" class="px-6 py-6 sm:px-9 sm:py-8 space-y-6" novalidate>
         <!-- Question 1 -->
         <div class="question-block" data-field="initiatedDate">
           <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -376,6 +375,8 @@
 
   <script>
     (function () {
+      // Paste your deployed Google Apps Script Web App URL (or Formspree endpoint) below:
+      const FORM_ENDPOINT_URL = 'https://formspree.io/f/mqpblndg';
       const STORAGE_KEY = 'initiation_verification_draft_v1';
       const QUESTIONS = [
         { id: 'initiatedDate', label: 'When were you initiated?' },
@@ -512,7 +513,7 @@
         }
       });
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         let firstInvalid = null;
 
@@ -534,6 +535,54 @@
           firstInvalid.focus();
           showToast('Please answer all 7 questions');
           return;
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        const originalBtnHtml = submitBtn.innerHTML;
+
+        if (FORM_ENDPOINT_URL && FORM_ENDPOINT_URL.startsWith('https://')) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+          submitBtn.textContent = 'Submitting...';
+
+          const payload = {
+            submittedAt: new Date().toISOString()
+          };
+          QUESTIONS.forEach(q => {
+            payload[q.id] = document.getElementById(q.id).value.trim();
+          });
+
+          try {
+            const response = await fetch(FORM_ENDPOINT_URL, {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+              let errMsg = 'Could not submit right now. Please try again.';
+              try {
+                const errData = await response.json();
+                if (errData && errData.errors && errData.errors.length) {
+                  errMsg = errData.errors.map(item => item.message).join(' ');
+                }
+              } catch (_) {}
+              throw new Error(errMsg);
+            }
+            showToast('Verification submitted!');
+          } catch (err) {
+            showToast(err && err.message ? err.message : 'Network error — please try again');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+            submitBtn.innerHTML = originalBtnHtml;
+            return;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+            submitBtn.innerHTML = originalBtnHtml;
+          }
         }
 
         renderSummary();
@@ -627,4 +676,3 @@
   </script>
 </body>
 </html>
-```
